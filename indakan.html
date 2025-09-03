@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indakan Sa Kalye 2025 - CGC Celebration</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Montserrat', sans-serif;
+}
+
+body {
+  background:#fff8e1;
+  color:#333;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+header {
+  position: relative;
+  height:75vh;
+  background: url('images/Header1.png') center/cover no-repeat;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  border-bottom: 15px solid #ff6f00;
+}
+
+.header-overlay {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: linear-gradient(135deg, rgba(255,111,0,0.7), rgba(255,193,7,0.5));
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+  z-index:1;
+}
+
+.header-content {
+  position:relative;
+  z-index:2;
+  color:#fff;
+  animation: fadeSlide 1.5s ease-out;
+}
+
+header h1 {
+  font-size:3.5rem;
+  margin-bottom:15px;
+  text-shadow: 2px 2px 8px rgba(255,111,0,0.8);
+}
+
+header p {
+  font-size:1.5rem;
+  margin-bottom:25px;
+  text-shadow: 1px 1px 6px rgba(255,111,0,0.6);
+}
+
+header .btn {
+  background:#ff6f00;
+  padding:14px 30px;
+  border-radius:25px;
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  font-size:1.1rem;
+  transition: all 0.3s;
+}
+header .btn:hover {
+  background:#e65100;
+  transform: scale(1.05);
+}
+
+header svg {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:block;
+  fill:#fff8e1;
+}
+
+@keyframes fadeSlide {
+  0% { opacity:0; transform:translateY(-40px);}
+  100% { opacity:1; transform:translateY(0);}
+}
+
+.container {
+  max-width:1100px;
+  margin:-50px auto 50px;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap:30px;
+}
+
+.blog-post {
+  background:#ffe0b2;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  transition: transform 0.4s, box-shadow 0.4s;
+  border-top: 8px solid #ff6f00;
+}
+.blog-post:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+.blog-post img {
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  display:block;
+  transition: transform 0.5s;
+  border-bottom: 4px solid #ff6f00;
+  cursor:pointer;
+}
+.blog-post:hover img {
+  transform: scale(1.05);
+}
+.blog-post .content {
+  padding:25px 30px;
+}
+.blog-post h2 {
+  font-size:1.8rem;
+  color:#e65100;
+  margin-bottom:12px;
+}
+.blog-post p {
+  font-size:1rem;
+  color:#333;
+}
+.blog-post .highlight {
+  color:#e65100;
+  font-weight:600;
+}
+
+.back {
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 28px;
+  background:#ff6f00;
+  color:white;
+  text-decoration:none;
+  border-radius:12px;
+  font-weight:600;
+  transition: all 0.3s;
+}
+.back:hover {
+  background:#e65100;
+  transform:scale(1.05);
+}
+
+.fade-in {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer {
+  background:#ff6f00;
+  color:white;
+  padding:50px 20px 20px;
+  text-align:center;
+  border-top:5px solid #e65100;
+}
+footer h3 {
+  margin-bottom:20px;
+  font-size:1.8rem;
+}
+footer p, footer a {
+  color:white;
+  font-size:1rem;
+  text-decoration:none;
+  margin:5px 0;
+}
+footer a:hover {
+  text-decoration:underline;
+}
+
+.lightbox {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity 0.3s;
+  z-index:999;
+}
+.lightbox img {
+  max-width:90%;
+  max-height:90%;
+  border-radius:10px;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+.lightbox.active {
+  visibility:visible;
+  opacity:1;
+}
+.lightbox:after {
+  content:"×";
+  position:absolute;
+  top:20px;
+  right:40px;
+  font-size:2.5rem;
+  color:white;
+  cursor:pointer;
+}
+
+@media(max-width:768px){
+  header h1 {font-size:2.5rem;}
+  header p {font-size:1.1rem;}
+  .blog-post img {height:200px;}
+  .blog-post h2 {font-size:1.4rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-overlay"></div>
+  <div class="header-content">
+    <h1>Indakan Sa Kalye 2025 - CGC Celebration</h1>
+    <p>Street dance, music, and fun in celebration of Filipino culture!</p>
+    <a href="#events" class="btn">Explore Events</a>
+  </div>
+  
+  <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,32L60,48C120,64,240,96,360,90.7C480,85,600,43,720,37.3C840,32,960,64,1080,90.7C1200,117,1320,139,1380,149.3L1440,160L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+  </svg>
+</header>
+
+<div class="container" id="events">
+  <div class="blog-post fade-in">
+    <img src="indakan1.jpeg" alt="Street Dance Competition">
+    <div class="content">
+      <h2>Street Dance Battle</h2>
+      <p>Watch participants showcase <span class="highlight">dynamic dance moves</span> in the streets, bringing energy and fun!</p>
+    </div>
+  </div>
+
+  <div class="blog-post fade-in">
+    <img src="indakan2.jpg" alt="CGC indakan sa kalye 2024">
+    <div class="content">
+      <h2>1st place</h2>
+      <p>Participants wearing <span class="highlight">traditional and lively costume</span> danced their hearts out on competition with lively music and won 1st place.</p>
+    </div>
+  </div>
+
+  <div class="blog-post fade-in">
+    <img src="indakan3.jpg" alt="Music and Moves">
+    <div class="content">
+      <h2>Music & Moves</h2>
+      <p>Enjoy <span class="highlight">live music performances</span> and sweet tasty moves for a full Indakan Sa Kalye experience.</p>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center; margin-bottom:50px;">
+  <a class="back" href="index.html">← Back to Events</a>
+</div>
+
+<footer>
+  <h3>Contact Us</h3>
+  <p>Poblacion Dos, Cabuyao, Philippines</p>
+  <p>Phone: +63 916 300 1819 </p>
+  
+  <div class="social">
+    <p><a href="https://www.facebook.com/share/17Bd915nXV/" target="_blank">Facebook Page</a></p>
+  </div>
+  
+  <p style="margin-top:20px;">&copy; 2025 CGC Fama. All rights reserved.</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <img src="" alt="Expanded view">
+</div>
+
+<script>
+const posts = document.querySelectorAll('.fade-in');
+function showOnScroll(){
+  const trigger = window.innerHeight * 0.85;
+  posts.forEach(post=>{
+    const top = post.getBoundingClientRect().top;
+    if(top < trigger){
+      post.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', showOnScroll);
+window.addEventListener('load', showOnScroll);
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+
+document.querySelectorAll('.blog-post img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    lightbox.classList.add('active');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+  });
+});
+
+lightbox.addEventListener('click', e=>{
+  if(e.target !== lightboxImg){
+    lightbox.classList.remove('active');
+  }
+});
+</script>
+
+</body>
+</html>

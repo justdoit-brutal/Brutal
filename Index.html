@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our School Events</title>
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  background:#fff9e6;
+  color:#2c2c2c;
+  line-height:1.6;
+  scroll-behavior:smooth;
+  position:relative;
+  overflow-x:hidden;
+}
+header {
+  background:linear-gradient(135deg, maroon, #b30000);
+  color:white;
+  padding:20px 40px 40px;
+  position:relative;
+  box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+header .topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+header .branding {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+header .branding img {
+  height:55px;
+  width:55px;
+  border-radius:12px;
+  object-fit:cover;
+  box-shadow:0 3px 8px rgba(0,0,0,0.3);
+}
+header .branding h1 {
+  font-size:1.8rem;
+  font-weight:800;
+  letter-spacing:1px;
+}
+header p {
+  font-size:1.1rem;
+  opacity:0.95;
+  margin-top:12px;
+  text-align:center;
+}
+.tabs {
+  display:flex;
+  justify-content:center;
+  margin-top:25px;
+  position:relative;
+}
+.tab {
+  padding:10px 25px;
+  cursor:pointer;
+  font-weight:600;
+  color:white;
+  font-size:1.1rem;
+  position:relative;
+}
+.tab-indicator {
+  position:absolute;
+  bottom:-2px;
+  height:3px;
+  background:#ffcc00;
+  border-radius:2px;
+  transition:all 0.3s ease;
+}
+.sections-container {
+  width:100%;
+  overflow:hidden;
+  position:relative;
+}
+.section-wrapper {
+  width:200%;
+  display:flex;
+  transition:transform 0.8s ease;
+}
+.section-content {
+  width:50%;
+  padding:60px 20px;
+  box-sizing:border-box;
+}
+.event {
+  background:#fff9e6;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform 0.4s, box-shadow 0.4s;
+  text-decoration:none;
+  color:inherit;
+  display:block;
+  position:relative;
+  margin-bottom:30px;
+  opacity:0;
+  transform:translateY(30px);
+  border:3px solid transparent;
+}
+.event.visible {
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.event:hover {
+  transform:translateY(-10px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  border-color:#ffcc00;
+}
+.event img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-bottom:4px solid maroon;
+  transition:transform 0.5s;
+}
+.event:hover img {
+  transform:scale(1.05);
+}
+.event h2 {
+  font-size:1.6rem;
+  margin:15px 20px 10px;
+  color:maroon;
+}
+.event .date {
+  font-size:0.95rem;
+  color:#555;
+  margin:0 20px 12px 20px;
+}
+.event p {
+  margin:0 20px 20px;
+  font-size:1rem;
+  color:#333;
+}
+.photos-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.photos-grid img {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.2);
+  transition:transform 0.3s;
+  cursor:pointer;
+}
+.photos-grid img:hover {
+  transform:scale(1.05);
+}
+footer {
+  background:maroon;
+  color:#fff9e6;
+  text-align:center;
+  padding:40px 20px;
+  margin-top:50px;
+}
+footer h3 {
+  font-size:1.4rem;
+  margin-bottom:10px;
+  color:#ffcc00;
+}
+footer p, footer a {
+  font-size:1rem;
+  color:#f8e9a1;
+  margin:5px 0;
+  text-decoration:none;
+  display:block;
+}
+footer a:hover {
+  color:white;
+}
+.menu-btn {
+  width:35px;
+  height:30px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.menu-btn div {
+  height:5px;
+  background:white;
+  border-radius:3px;
+  transition:0.3s;
+}
+.menu-dropdown {
+  position:absolute;
+  top:65px;
+  right:25px;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  min-width:260px;
+}
+.menu-dropdown a {
+  padding:15px 20px;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+  border-bottom:1px solid #f0f0f0;
+  transition:background 0.3s,color 0.3s;
+}
+.menu-dropdown a:last-child {border-bottom:none;}
+.menu-dropdown a:hover {
+  background:maroon;
+  color:#ffcc00;
+}
+.lightbox {
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.lightbox img {
+  max-width:90%;
+  max-height:90%;
+  border-radius:10px;
+}
+@media (max-width:768px){
+  header .branding h1 {font-size:1.4rem;}
+  header p {font-size:0.9rem;}
+  .event img {height:180px;}
+  .photos-grid img {height:120px;}
+  .tab {padding:10px 15px;font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="branding">
+      <img src="CGC.png" alt="CGC Logo">
+      <h1>CGC Events Website</h1>
+    </div>
+    <div class="menu-btn" id="menuBtn">
+      <div></div><div></div><div></div>
+    </div>
+  </div>
+  <p>Click an event to see each memories!</p>
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-target="events">Events</div>
+    <div class="tab" data-target="photos">Photos</div>
+    <div class="tab-indicator" id="tabIndicator"></div>
+  </div>
+  <div class="menu-dropdown" id="menuDropdown">
+    <a href="coffee.html">Buy a Developer a Coffee</a>
+    <a href="contract.html">Sign a Contract to Make Developer's Grades 97</a>
+  </div>
+</header>
+
+<div class="sections-container">
+  <div class="section-wrapper" id="sectionWrapper">
+    <div class="section-content" id="events">
+      <a class="event" href="indakan.html">
+        <img src="Event1.jpg" alt="Indakan Sa Kalye">
+        <h2>Indakan sa Kalye</h2>
+        <p class="date">June 2025</p>
+        <p>Indakan sa Kalye – A lively school event where students perform colorful and energetic dances in the street, wearing creative costumes and moving in sync with festive music. It showcases school spirit, teamwork, and cultural pride while bringing joy to the crowd.</p>
+      </a>
+      <a class="event" href="splash.html">
+        <img src="event2.jpg" alt="Acquaintance Party: Splash Island">
+        <h2>Splash Island</h2>
+        <p class="date">July 2025</p>
+        <p>Acquaintance Party – Held at Splash Island with a bohemian theme, the event brought students together to bond, enjoy fun activities, and celebrate friendship in a colorful, lively atmosphere.</p>
+      </a>
+      <a class="event" href="buwan.html">
+        <img src="event3.jpg" alt="Buwan ng Wika">
+        <h2>Buwan ng Wika</h2>
+        <p class="date">August 2025</p>
+        <p>Buwan ng Wika – A school celebration honoring the Filipino language and culture, featuring traditional dances, songs, and creative presentations that highlight national pride and heritage.</p>
+      </a>
+      <a class="event" href="theatra.html">
+        <img src="event4.jpg" alt="Theatra">
+        <h2>Theater</h2>
+        <p class="date">Coming soon on September 6, 2025</p>
+        <p>Experience a spectacular performance at Theater!</p>
+      </a>
+    </div>
+
+    <div class="section-content photos-section" id="photos">
+      <div class="photos-grid">
+        <img src="Event1.jpg" alt="Event1">
+        <img src="event2.jpg" alt="Event2">
+        <img src="event3.jpg" alt="Event3">
+        <img src="event4.jpg" alt="Event4">
+        <img src="events1a.jpeg" alt="Splash Adventure">
+        <img src="events1b.jpg" alt="kalokohan">
+        <img src="events1c.jpg" alt="Pool Party">
+        <img src="events1d.jpg" alt="events1d">
+        <img src="events2a.jpg" alt="events2a">
+        <img src="events2b.jpg" alt="events2b">
+        <img src="events2c.jpg" alt="events2c">
+        <img src="events2d.jpg" alt="events2d">
+        <img src="events2e.jpeg" alt="events2e">
+        <img src="events4a.jpeg" alt="events4a">
+        <img src="indakan1.jpeg" alt="indakan1">
+        <img src="indakan2.jpg" alt="indakan2">
+        <img src="indakan3.jpg" alt="indakan3">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <img src="" alt="Full Image" id="lightboxImg">
+</div>
+
+<footer>
+  <h3>Contact Developer</h3>
+  <p>F-Works</p>
+  <a href="mailto:Famaruss16@gmail.com">Email Us!</a>
+  <a href="https://www.facebook.com/share/1MqmHAYsEr/" target="_blank">Visit Facebook</a>
+  <p>&copy; 2025 Our School Events (Citi Global College). All rights reserved.</p>
+</footer>
+
+<script>
+const events = document.querySelectorAll('.event');
+function checkVisibility() {
+  const triggerBottom = window.innerHeight * 0.85;
+  events.forEach(event => {
+    const eventTop = event.getBoundingClientRect().top;
+    if(eventTop < triggerBottom){
+      event.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', checkVisibility);
+window.addEventListener('load', checkVisibility);
+
+const menuBtn = document.getElementById('menuBtn');
+const menuDropdown = document.getElementById('menuDropdown');
+menuBtn.addEventListener('click', () => {
+  menuDropdown.style.display = menuDropdown.style.display === 'flex' ? 'none' : 'flex';
+  menuDropdown.style.flexDirection = 'column';
+});
+
+const tabs = document.querySelectorAll('.tab');
+const sectionWrapper = document.getElementById('sectionWrapper');
+const tabIndicator = document.getElementById('tabIndicator');
+
+function moveIndicator(activeTab){
+  const rect = activeTab.getBoundingClientRect();
+  const tabsRect = activeTab.parentElement.getBoundingClientRect();
+  tabIndicator.style.width = rect.width + "px";
+  tabIndicator.style.left = (rect.left - tabsRect.left) + "px";
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    if(tab.dataset.target==='events'){
+      sectionWrapper.style.transform = 'translateX(0%)';
+    } else {
+      sectionWrapper.style.transform = 'translateX(-50%)';
+    }
+    moveIndicator(tab);
+  });
+});
+
+window.addEventListener('load', () => {
+  const active = document.querySelector('.tab.active');
+  if(active) moveIndicator(active);
+});
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const photos = document.querySelectorAll('.photos-grid img');
+photos.forEach(photo=>{
+  photo.addEventListener('click', ()=>{
+    lightbox.style.display='flex';
+    lightboxImg.src = photo.src;
+  });
+});
+lightbox.addEventListener('click', ()=>{
+  lightbox.style.display='none';
+});
+</script>
+
+</body>
+</html>
